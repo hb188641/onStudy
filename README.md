@@ -88,7 +88,7 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 | 변수 | 필수 | 기본값 | 설명 |
 |---|---|---|---|
 | `OPENAI_API_KEY` | 예 | 없음 | 없으면 AI 호출 시 500. 유료 키이므로 서버에만 보관 |
-| `APP_USERS` | 예 | 없음 | `아이디:비밀번호` 쉼표 나열. 아이디 `^[가-힣a-zA-Z0-9_-]{2,20}$`, 공백 없음. 모두 관리자. 비어 있으면起動 실패 |
+| `APP_USERS` | 예 | 없음 | `아이디:비밀번호` 쉼표 나열. 아이디 `^[가-힣a-zA-Z0-9_-]{2,20}$`, 공백 없음. 모두 관리자. 비어있으면 시작 실패 |
 | `OPENAI_MODEL` | 아니오 | `gpt-5.6-luna` | 가이드·퀴즈·채점 기본 모델 |
 | `OCR_MODEL` | 아니오 | `OPENAI_MODEL`과 동일 | 비우면 기본 모델로 책 사진 판독 |
 | `OPENAI_REASONING_EFFORT` | 아니오 | `low` | `low/medium/high`. 비우면 파라미터 미전송 |
@@ -102,7 +102,7 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 | `DB_PATH` | 아니오 | `app.py` 옆 `data.db` | SQLite 파일 위치. WAL 모드, 타임아웃 15초 |
 | `SECRET_KEY` | 아니오 | `.secret_key` 자동 생성 | 없으면 600 권한으로 자동 생성. 바꾸면 전 세션 무효 |
 | `APP_TIMEZONE` | 아니오 | `Asia/Seoul` | 날짜·일일 한도 초기화 기준 |
-| `LEGACY_OWNER` | 아니오 | `admin` 또는 첫 `APP_USERS` | 소유자 없는旧 공유 기록 귀속 계정 |
+| `LEGACY_OWNER` | 아니오 | `admin` 또는 첫 `APP_USERS` | 소유자 없는 기존 공유 기록 귀속 계정 |
 | `MAX_AI_INPUT_BYTES` | 아니오 | `120000` | AI 입력 UTF-8 바이트 상한 |
 | `MAX_OUTPUT_TOKENS` | 아니오 | `6000` | 일반 작업 출력 토큰 상한 |
 | `OCR_MAX_OUTPUT_TOKENS` | 아니오 | `16000` | OCR 출력 토큰 상한 |
@@ -189,8 +189,8 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 ## 데이터와 학습
 
 - 단원·퀴즈·문제·풀이·내보내기는 계정별로 완전히 분리됩니다. 남의 `unit_id/quiz_id` 접근은 404로 숨깁니다
-- 소유자 없는旧 기록은 `LEGACY_OWNER`에 귀속됩니다. 원본 DB 백업을 반드시 보존하세요
-- 본문·과목 변경은 `revision+1`. 새 문제는 변경 후 본문으로만 만들고,旧 문제는 신규 채점·통계에서 제외됩니다
+- 소유자 없는 기존 기록은 `LEGACY_OWNER`에 귀속됩니다. 원본 DB 백업을 반드시 보존하세요
+- 본문·과목 변경은 `revision+1`. 새 문제는 변경 후 본문으로만 만들고,이전 문제는 신규 채점·통계에서 제외됩니다
 - 중복 답안은 최초 1행만 유지(`UNIQUE(question_id)` + `INSERT OR IGNORE`). 기존 중복은 `attempts_archive`에 보존됩니다
 - 본문 편집 초안은 브라우저 탭별 임시 저장이며 로그아웃 시 지워집니다
 - 사용자 JSON 내보내기는 개인 열람용이며 서버 전체 복구 형식이 아닙니다
@@ -214,7 +214,7 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 | `POST` | `/api/quiz` | 퀴즈 비동기 생성(`initial/weak/retry`). 202 + `job_id` |
 | `GET` | `/api/quizzes` | 내 최근 퀴즈 12개(푼 수·맞힌 수 포함) |
 | `GET/DELETE` | `/api/quiz/<id>` | 퀴즈 조회(미풀이 정답 숨김)/삭제 |
-| `POST` | `/api/answer` | 채점. 중복 제출은 최초 답안 반환,旧 revision은 409 |
+| `POST` | `/api/answer` | 채점. 중복 제출은 최초 답안 반환,기존 revision은 409 |
 | `POST` | `/api/questions/<id>/exclude` | 문항을 복습 통계·재출제에서 제외 |
 | `POST` | `/api/mini-guide` | 약점 보충 요약 비동기 생성 |
 | `GET` | `/api/jobs/<id>`, `/api/jobs` | 작업 결과 조회 / 내 실행 중 작업 목록 |
