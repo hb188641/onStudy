@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>온스터디 — 새로운 학습 공간</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="온스터디 학습 홈"><span class="brand-symbol">온</span><span>온스터디<span class="brand-dot">.</span></span></a>
+    <nav class="glass main-nav" aria-label="샘플 화면">
+      <a href="#home" data-page="home">학습 홈</a><a href="#guide" data-page="guide">학습 가이드</a><a href="#quiz" data-page="quiz">퀴즈</a><a href="#review" data-page="review">복습</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button glass" id="theme-toggle" aria-label="어두운 화면으로 전환"></button><span class="avatar" aria-label="샘플 사용자">온</span></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer"><span>온스터디 <span class="footer-divider">/</span> 나의 속도로, 더 깊이.</span><span class="sample-label"><i></i> 디자인 미리보기 · 예시 데이터</span></footer>
+  <div id="announcement" class="toast glass" role="status" hidden></div>
+  <dialog id="unit-dialog" aria-labelledby="dialog-title">
+    <form id="unit-form">
+      <div class="dialog-heading"><span class="eyebrow">NEW CHAPTER</span><button type="button" class="icon-button" id="close-dialog" aria-label="닫기">✕</button></div>
+      <h2 id="dialog-title">새로운 배움을 담아보세요.</h2><p class="muted">미리보기에서 사용할 단원을 추가합니다.</p>
+      <label for="unit-title">단원 이름</label><input id="unit-title" name="title" required maxlength="80" placeholder="예: 조선의 건국과 발전">
+      <label for="unit-subject">과목</label><select id="unit-subject" name="subject"><option>역사</option><option>과학</option><option>국어</option></select>
+      <p class="fine">이 샘플에서는 제목과 과목만 추가합니다. 새로고침하면 초기화됩니다.</p>
+      <button class="button primary full" type="submit">샘플 단원 추가 <span aria-hidden="true">＋</span></button>
+    </form>
+  </dialog>
+</body>
+</html>

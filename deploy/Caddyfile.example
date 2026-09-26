@@ -1,0 +1,11 @@
+# /etc/caddy/Caddyfile  (study.example.com 을 실제 도메인으로 변경)
+# 도메인의 A 레코드가 Lightsail 고정 IP를 가리켜야 HTTPS 인증서가 자동 발급됩니다.
+study.example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:5000 {
+        # AI 호출이 길어질 수 있으므로 여유 있게
+        transport http {
+            response_header_timeout 240s
+        }
+    }
+}

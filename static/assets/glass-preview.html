@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-glass="on">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온스터디 · Liquid Glass 비교</title>
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=20260927-2">
+<style>
+:root{color-scheme:dark;--surface:#19212a;--surface-soft:#202a34;--border:#34404b;--brand:#aac9ff;--bg:#101419;--jade:#79cbb5;--text:#f5f7fa;--text-soft:#c2c8d0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#101419;color:var(--text)}
+button,input,a{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2px solid #a7d1ff;outline-offset:4px}
+main{max-width:1180px;margin:auto;padding:48px 32px 28px}.eyebrow{font-size:11px;letter-spacing:.16em;color:#a7b4c2}h1{font-size:clamp(30px,4vw,44px);line-height:1.25;letter-spacing:-.04em;margin:12px 0}header>p{color:#a7b4c2;margin:0;max-width:660px}header{margin-bottom:32px}.back{float:right;font-size:13px;color:#b4c3d1}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}.caption{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}.caption h2{font-size:15px;margin:0}.caption span{font-size:12px;color:#a7b4c2}
+.scene{height:470px;position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#07182235,#07182235),url('/assets/glass-preview/landscape.jpg') 50% 50% / cover;border:1px solid #ffffff18;display:flex;align-items:center;justify-content:center}
+.scene[data-background=study]{background-image:linear-gradient(#061b4270,#061b4270),url('/assets/illustrations/web/og-background.webp')}
+.scene[data-background=grid]{background-color:#203448;background-image:linear-gradient(#ffffff50 1px,transparent 1px),linear-gradient(90deg,#ffffff50 1px,transparent 1px);background-size:26px 26px}
+.sample-menu{position:relative;width:min(310px,calc(100% - 44px));border-radius:22px;padding:9px;color:#fff;text-shadow:0 1px 2px #0009}
+.old-glass{background:#19212a94;backdrop-filter:blur(16px) saturate(150%);border:1px solid #ffffff40;box-shadow:inset 0 2px 1px #ffffff80,0 16px 40px #0003}
+.sample-menu button{width:100%;border:0;color:inherit;background:transparent;text-align:left;display:flex;gap:14px;align-items:center;min-height:46px;padding:8px 14px;border-radius:12px;text-shadow:inherit;font-weight:550}
+.sample-menu button:hover,.sample-menu button[aria-pressed=true]{background:#ffffff18}
+.sample-menu svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}.sample-menu hr{border:0;border-top:1px solid #ffffff45;margin:5px 10px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff16}
+.backgrounds{display:flex;gap:5px}.backgrounds button{background:#ffffff09;border:1px solid #ffffff20;border-radius:99px;color:#c4cfda;padding:7px 15px;font-size:13px}.backgrounds button[aria-pressed=true]{background:#e4efff;color:#14202c}
+.controls label{font-size:13px;color:#c2cbd5;display:flex;align-items:center;gap:12px}.controls input{accent-color:#b7d4ff;max-width:145px}.note{font-size:13px;color:#a7b4c2;line-height:1.8}.status{color:#cad9e7}.credits{font-size:11px;color:#7f91a4;display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:700px){main{padding:28px 18px}.comparison{grid-template-columns:1fr}.scene{height:340px}.back{float:none;display:block;margin-bottom:20px}.caption span{font-size:11px}.controls{gap:14px}.sample-menu{width:280px}}
+</style>
+</head>
+<body><main>
+<header><a class="back" href="/">온스터디로 돌아가기 ↗</a><span class="eyebrow">ONSTUDY · MATERIAL STUDY</span><h1>흐림을 덜고, 유리를 남기다.</h1><p>같은 배경 위에서 비교해 보세요. 유리 너머의 형태는 남고, 곡면 가장자리에서 빛이 휘어집니다.</p></header>
+<div class="comparison">
+<section><div class="caption"><h2>이전 · 프로스트 글라스</h2><span>16px blur · 58% tint</span></div><div class="scene"><div class="sample-menu old-glass"></div></div></section>
+<section><div class="caption"><h2>현재 · 클리어 글라스</h2><span id="renderer">Snell refraction · 0.45px softness</span></div><div class="scene"><div class="sample-menu" data-liquid-glass></div></div></section>
+</div>
+<div class="controls"><div class="backgrounds" role="group" aria-label="비교 배경"><button data-background="landscape" aria-pressed="true">풍경</button><button data-background="study" aria-pressed="false">일러스트</button><button data-background="grid" aria-pressed="false">격자</button></div><label>배경 이동 <input id="position" type="range" min="0" max="100" value="50"></label><label><input id="enabled" type="checkbox" checked> 투명 효과</label></div>
+<p class="note"><span class="status" id="status"></span><br>실제 앱과 같은 광학 엔진·스타일을 사용합니다. 메뉴를 누르거나 배경을 움직여 글자와 유리 가장자리를 확인하세요.</p>
+<footer class="credits"><a href="https://github.com/DevSam7t3/liquid-glass">@avenra/liquid-glass · MIT</a><a href="https://unsplash.com/photos/V0yAek6BgGk">Photo: Go Wild / Unsplash</a><a href="https://kube.io/blog/liquid-glass-css-svg/">Refraction research: kube.io</a></footer>
+</main>
+<script src="/assets/vendor/avenra-liquid-glass/optics.min.js?v=1.2.0"></script>
+<script src="/assets/liquid-glass.js?v=20260927-2"></script>
+<script>
+const items=[['편집','M4 16l11-11 4 4-11 11H4zM13 7l4 4'],['복제','M8 8h12v12H8zM4 16V4h12'],['즐겨찾기','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z'],['공유','M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2'],['삭제','M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7']];
+for(const panel of document.querySelectorAll('.sample-menu'))for(const [index,[label,path]] of items.entries()){
+ if(index===4)panel.append(document.createElement('hr'));
+ const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed','false');
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg><span>'+label+'</span>';
+ button.addEventListener('click',()=>{panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});panel.append(button);
+}
+const supported=OnstudyGlassOptics.supportsBackdropFilter();
+document.getElementById('status').textContent=supported?'이 브라우저에서는 실제 배경 굴절이 적용됩니다.':'이 브라우저는 SVG 배경 굴절을 지원하지 않아 1.2px의 가벼운 CSS 재질을 사용합니다. Chrome에서 전체 굴절을 확인할 수 있습니다.';
+if(!supported)document.getElementById('renderer').textContent='CSS fallback · 1.2px softness';
+document.querySelectorAll('.backgrounds button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.backgrounds button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelectorAll('.scene').forEach(scene=>scene.dataset.background=button.dataset.background);
+}));
+document.getElementById('position').addEventListener('input',event=>document.querySelectorAll('.scene').forEach(scene=>scene.style.backgroundPosition=event.target.value+'% 50%'));
+document.getElementById('enabled').addEventListener('change',event=>document.documentElement.dataset.glass=event.target.checked?'on':'off');
+OnstudyGlass.sync();
+</script></body></html>

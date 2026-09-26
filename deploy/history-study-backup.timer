@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily OnStudy backup
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Asia/Seoul
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

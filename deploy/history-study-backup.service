@@ -1,0 +1,12 @@
+[Unit]
+Description=Verified OnStudy SQLite backup
+
+[Service]
+Type=oneshot
+User=ubuntu
+UMask=0077
+ExecStart=/srv/history-study/venv/bin/python /srv/history-study/deploy/backup.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/history-study-backups /srv/history-study
