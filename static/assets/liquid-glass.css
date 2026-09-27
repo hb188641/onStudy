@@ -42,6 +42,23 @@ body {
 }
 .nav-sections button,.mobile-tabs button {color:var(--text-soft);font-weight:650;min-height:44px}
 .nav-sections button[aria-current],.mobile-tabs button[aria-current] {color:var(--brand)}
+/* Hover stays lighter than the persistent selected glass capsule. */
+.nav .nav-sections button,.mobile-tabs button {
+  transition:background-color 180ms ease,color 180ms ease;
+}
+@media(hover:hover) {
+  .nav .nav-sections button:hover,.mobile-tabs button:hover {
+    background:light-dark(rgb(25 45 65 / .035),rgb(255 255 255 / .045));
+    color:var(--text);
+  }
+  .nav .nav-sections button[aria-current]:hover,.mobile-tabs button[aria-current]:hover {
+    background:transparent;color:var(--brand);
+  }
+}
+.nav .nav-sections button:active,.mobile-tabs button:active {
+  background:light-dark(rgb(25 45 65 / .055),rgb(255 255 255 / .07));
+}
+
 .liquid-glass>button,.liquid-glass>a,#context-dock>.glass-surface>span {
   text-shadow:0 0 3px var(--glass-text-halo),0 1px 1px var(--glass-text-halo),.5px 0 var(--glass-text-halo),-.5px 0 var(--glass-text-halo);
 }

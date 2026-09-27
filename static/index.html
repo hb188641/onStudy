@@ -443,6 +443,7 @@ textarea{min-height:55vh;font-family:var(--sans);line-height:1.7}
 .choice.wrong::after{content:"내 답 ✕";margin-left:auto;color:var(--negative);font-size:.8rem;font-weight:800}
 .choice.right,.choice.wrong{border-width:2px}
 .feedback{display:grid;gap:.8rem;margin-top:1.5rem;padding:1.25rem;background:var(--surface-soft);border:0;border-radius:var(--radius-md)}
+.feedback-report{margin-top:1.5rem;display:flex;justify-content:flex-end}
 .verdict{border-radius:999px;width:max-content}
 .kv{display:grid;grid-template-columns:5rem 1fr;gap:.75rem;margin:0}
 .kv b{min-width:0}
@@ -557,6 +558,8 @@ main{padding-top:2.6rem}.eyebrow{font-size:.68rem;color:var(--text-soft);letter-
 main.layout-guide{max-width:var(--data)}.guide-layout{display:grid;grid-template-columns:160px minmax(0,1fr) 220px;gap:24px;align-items:start}.guide-nav{display:flex;flex-direction:column;position:sticky;top:108px;padding:0;margin:0;background:none;backdrop-filter:none;overflow:visible;gap:5px}.guide-nav a{border:0;border-radius:12px;background:none;padding:.8rem;font-size:.8rem;gap:9px;white-space:normal}.toc-number{font-size:.66rem;color:var(--text-soft)}.guide-nav a[aria-current]{color:var(--brand);background:var(--brand-soft);font-weight:650}.guide-reading{padding:2rem;min-width:0}.guide-hero{padding:0 0 1.5rem;background:none;border:0;border-radius:0}.guide-hero .lead{font-family:var(--sans);font-size:1.4rem;line-height:1.8;border:0;padding:0;letter-spacing:-.025em}.guide-section{padding:1.6rem 0;border:0;border-top:1px solid var(--border);border-radius:0;scroll-margin-top:115px}.guide-section h2{font-size:1.04rem;margin-bottom:1.1rem}.terms-cards{grid-template-columns:1fr}.term-card{padding:1rem 1.1rem;background:var(--surface-soft);border-radius:14px}.term-card b{font-size:.9rem}.term-card span{font-size:.86rem;line-height:1.85}.guide-section .chip{border:0;background:var(--brand-soft);font-size:.82rem}.guide-section dl.terms{grid-template-columns:1fr;gap:.35rem}.guide-section dl.terms dd{margin-bottom:1rem;color:var(--text-soft)}.guide-section .timeline .when{font-family:var(--sans);font-size:.8rem}.guide-section .timeline .ev{font-size:.9rem}.guide-section .causal .pair{grid-template-columns:1fr}.guide-section .causal .arrow{transform:rotate(90deg);text-align:center}.guide-aside{position:sticky;top:108px;padding:1.35rem}.guide-aside .eyebrow{color:var(--brand);font-size:.66rem;letter-spacing:.02em}.guide-aside h2{font-size:1.08rem;line-height:1.6}.guide-aside p{font-size:.83rem;line-height:1.8;margin:.75rem 0 1rem}.guide-aside>.btn{width:100%;font-size:.8rem;padding:.65rem .7rem}.guide-tools{display:flex;flex-direction:column;margin-top:1rem}.guide-tools .link{font-size:.78rem}.guide-disclaimer{font-size:.8rem}.src pre{font-family:var(--sans);font-size:.86rem}
 .qhead h2{font-size:1rem}.bar{height:4px;margin:.8rem 0 2rem}.qcard{padding:2.25rem;border-radius:24px;box-shadow:var(--shadow-sm)}.qtype{font-size:.75rem;color:var(--brand);margin-bottom:1.3rem}.qtext{font-size:1.45rem;line-height:1.7;letter-spacing:-.025em;margin-bottom:1.5rem}.choices{gap:12px}.choice{padding:1rem 1.1rem;border-width:1px;border-radius:15px;font-size:.94rem}.choice .mark{font-family:var(--sans);font-size:.9rem}.qcard>.btn-row,.qcard>div>.btn-row{border-top:1px solid var(--border);padding-top:1.4rem;margin-top:1.5rem;justify-content:flex-end}.feedback{padding:1.4rem;border-radius:16px}.feedback blockquote{font-family:var(--sans)}.quiz-presets{gap:10px}.preset{border-radius:18px}.preset[aria-pressed=true]{box-shadow:none}.score-hero{padding:2rem;border-radius:24px}.score-ring{width:135px;height:135px}.score-ring b{font-family:var(--sans);font-size:2.2rem}
 .review-dashboard{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.7fr);gap:24px;margin:1.8rem 0}.review-summary{padding:2rem;display:flex;flex-direction:column;align-items:center;text-align:center}.review-summary .score-ring{margin:.8rem 0 1.7rem;width:160px;height:160px}.review-summary h2{font-size:1.15rem}.review-recommend{font-size:.85rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.25rem;color:var(--text-soft)}.review-topics{padding:2rem;min-width:0}.review-topics h2{font-size:1.15rem;margin-bottom:1.5rem}.topic-row{padding:.85rem 0;gap:.75rem}.topic-name{font-size:.85rem}.topic-name small{font-size:.72rem;margin-top:.25rem}.meter{height:7px;border-radius:99px;background:var(--surface-soft)}.meter i{background:#638ac2}.meter.weak i{background:#b98b51}.topic-val{font-size:.8rem}.review-topics>p{border-top:1px solid var(--border);padding-top:1rem;margin-top:1rem;font-size:.76rem}.wrong-item{margin-top:12px}.wrong-summary{padding:1.25rem}.metric{border-radius:20px}
+/* Tonal card actions keep their tonal surface on hover. */
+.unit-card .row-actions .btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--brand-soft) 94%,var(--brand));color:var(--brand-strong);border-color:transparent;box-shadow:none;filter:none}
 /* One surface moves between mutually exclusive choices; true multi-select stays independent. */
 .moving-selection{position:relative;isolation:isolate}.selection-ready::before{content:"";position:absolute;left:0;top:0;width:var(--select-w);height:var(--select-h);transform:translate3d(var(--select-x),var(--select-y),0);background:var(--surface);border-radius:99px;box-shadow:0 2px 8px #273a5310;pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1)}
 .moving-selection>button,.moving-selection>a{position:relative;z-index:1}.nav-sections.selection-ready button[aria-current],.mobile-tabs.selection-ready button[aria-current]{background:transparent}.subject-filters.selection-ready::before{background:var(--text);box-shadow:none}.subject-filters.selection-ready button[aria-pressed=true]{background:transparent}.guide-nav.moving-selection{position:sticky}.guide-nav.selection-ready::before,.quiz-presets.selection-ready::before,.choices.selection-ready::before,.ox.selection-ready::before{background:var(--brand-soft);border-radius:14px;box-shadow:none}.guide-nav.selection-ready a[aria-current],.quiz-presets.selection-ready .preset[aria-pressed=true]{background:transparent}.quiz-presets.selection-ready .preset{background:transparent}.choices.selection-ready .choice,.ox.selection-ready .choice{background:transparent}.choices.selection-ready::before,.ox.selection-ready::before{border:1px solid var(--brand)}.choices.selection-ready .choice.sel,.ox.selection-ready .choice.sel{border-color:transparent}
@@ -621,7 +624,7 @@ main.layout-guide{max-width:var(--data)}.guide-layout{display:grid;grid-template
 }
 
 </style>
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=20260927-2">
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=970c9f2a2a">
 </head>
 <body class="logged-out">
 <header class="top">
@@ -806,11 +809,26 @@ function stageView(ctx,nodes){
   if(ctx.committed){ctx.internal=true;ctx.restore=null;ctx.mode='detail';ctx.commitPromise=commitView(ctx,surface);}
 }
 let guideObserver;
+let guideNavLock=null, guideNavLockTimer=0;
+function unlockGuideNav(){
+  guideNavLock=null;
+  clearTimeout(guideNavLockTimer);guideNavLockTimer=0;
+  window.removeEventListener('scrollend',unlockGuideNav);
+  document.removeEventListener('scrollend',unlockGuideNav);
+}
 function observeGuide(){
   guideObserver?.disconnect();
+  unlockGuideNav();
   const links=[...app.querySelectorAll('.guide-nav a')];
   if(!links.length)return;
   guideObserver=new IntersectionObserver(entries=>{
+    if(guideNavLock){
+      // 프로그램 스크롤 중에는 목적지만 인정하고 중간 섹션은 무시한다.
+      const arrived=entries.some(e=>e.isIntersecting&&e.target.id===guideNavLock);
+      if(!arrived)return;
+      unlockGuideNav();
+      return;
+    }
     const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
     if(!visible)return;
     links.forEach(a=>{if(a.getAttribute('href')==='#'+visible.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
@@ -1417,8 +1435,22 @@ async function viewGuide(id, ctx){
     ['헷갈리기 쉬운 점',g.pitfalls.length ? h('ul', {class:'plain'}, g.pitfalls.map(p => h('li', {}, p))) : null]
   ].filter(x=>x[1]);
   const nav=h('nav',{class:'guide-nav moving-selection','aria-label':'가이드 목차'},sections.map((x,i)=>h('a',{href:'#guide-'+(i+1),'aria-current':i===0?'location':null,onclick:e=>{
-    e.preventDefault();nav.querySelectorAll('a').forEach(a=>{if(a===e.currentTarget)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});moveSelection(nav);
-    const section=document.getElementById('guide-'+(i+1));section.setAttribute('tabindex','-1');section.focus({preventScroll:true});section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    e.preventDefault();
+    const targetId='guide-'+(i+1);
+    nav.querySelectorAll('a').forEach(a=>{if(a===e.currentTarget)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});moveSelection(nav);
+    // 부드러운 스크롤이 끝날 때까지 자동 감지를 멈춰 중간 섹션으로 튀지 않게 한다.
+    unlockGuideNav();
+    guideNavLock=targetId;
+    clearTimeout(guideNavLockTimer);
+    // scrollend 미지원 브라우저 대비 폴백. reduced-motion은 즉시 해제.
+    const instant=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    guideNavLockTimer=setTimeout(unlockGuideNav,instant?150:2500);
+    window.addEventListener('scrollend',unlockGuideNav,{once:true});
+    document.addEventListener('scrollend',unlockGuideNav,{once:true});
+    // 사용자가 직접 휠·터치로 개입하면 부드러운 스크롤이 취소되므로 감지를 즉시 복원한다.
+    window.addEventListener('wheel',unlockGuideNav,{once:true,passive:true});
+    window.addEventListener('touchmove',unlockGuideNav,{once:true,passive:true});
+    const section=document.getElementById(targetId);section.setAttribute('tabindex','-1');section.focus({preventScroll:true});section.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'});
   }},h('span',{class:'toc-number'},String(i+1).padStart(2,'0')),x[0])));
   mount(
     pageHeader(subjectOf(unit)+' · STUDY GUIDE',unit.title,'흐름을 이해하면, 배움이 더 선명해져요.',h('button',{class:'btn ghost',onclick:()=>go('')},'← 학습 홈')),
@@ -1677,7 +1709,7 @@ function feedbackPanel(q){
     try { await api('/api/questions/'+q.id+'/exclude',{method:'POST',body:{}}); button.disabled=true; button.textContent='복습 통계에서 제외됨'; toast('이 문제를 복습 통계와 오답 재출제에서 제외했습니다.'); }
     catch(e){ toast(e.message); }
   }},q.excluded ? '복습 통계에서 제외됨' : '문제 오류: 복습 통계에서 제외');
-  return h('div',{},feedbackContent(q),button);
+  return h('div',{},feedbackContent(q),h('div',{class:'feedback-report'},button));
 }
 
 /* ================= 결과 ================= */
