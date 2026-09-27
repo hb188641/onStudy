@@ -67,7 +67,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .subj-chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;font-size:.82rem;color:var(--ink-soft);background:var(--paper)}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
 .brand-name{font-family:var(--serif);font-weight:800;font-size:1.2rem;letter-spacing:.02em}
-.brand-wordmark{display:block;width:104px;height:auto;object-fit:contain;opacity:.92;filter:saturate(.84) contrast(.96)}
+.brand-wordmark{display:block;width:210px;height:auto;object-fit:contain}
 .nav{margin-left:auto;display:flex;gap:.25rem}
 .nav button{background:none;border:0;padding:.4rem .7rem;border-radius:6px;cursor:pointer;color:var(--ink-soft)}
 .nav button:hover{background:var(--indigo-soft);color:var(--ink)}
@@ -366,7 +366,7 @@ textarea{min-height:55vh;font-family:var(--sans);line-height:1.7}
 .ocr-status{min-height:1.4rem;margin-top:.6rem}
 .ocr-visual{display:block;width:min(360px,100%);height:auto;margin:.5rem auto 1rem;object-fit:contain}
 .empty-visual{display:block;width:min(210px,55vw);height:auto;margin:0 auto .75rem;object-fit:contain}
-.study-visual{position:absolute;right:16px;top:52px;width:165px;height:165px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 16px 24px #1b5fc326)}
+.study-visual{position:absolute;right:18px;top:50%;width:230px;height:230px;object-fit:contain;pointer-events:none;transform:translateY(-50%);filter:drop-shadow(0 18px 28px #1b5fc32b)}
 .result-visual{width:145px;height:145px;object-fit:contain;flex:0 0 auto}
 .danger-zone{margin-top:3rem;padding:1.25rem;border:1px solid color-mix(in srgb,var(--negative) 40%,var(--border));border-radius:var(--radius-md);background:var(--negative-soft)}
 .login-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:4rem;align-items:center;min-height:calc(100vh - 180px)}
@@ -612,24 +612,24 @@ main.layout-guide{max-width:var(--data)}.guide-layout{display:grid;grid-template
 @media(forced-colors:active){#context-dock .glass-surface .btn{background:ButtonFace;border-color:ButtonText;box-shadow:none}}
 
 @media(max-width:760px){
- .brand-wordmark{width:96px}
+ .brand-wordmark{width:170px}
  .login-hero{width:min(100%,340px);height:165px;margin-bottom:.85rem}
- .study-visual{right:20px;top:auto;bottom:20px;width:70px;height:70px;opacity:.85}
+ .study-visual{right:14px;top:50%;bottom:auto;width:100px;height:100px;opacity:.82}
  .continue-copy>.btn{max-width:calc(100% - 64px)}
  .result-visual{width:112px;height:112px}
 }
 @media(max-width:380px){
- .brand-wordmark{width:90px}
+ .brand-wordmark{width:150px}
  .study-visual{opacity:.28}
 }
 
 </style>
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=970c9f2a2a">
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=20260927-3">
 </head>
 <body class="logged-out">
 <header class="top">
   <div class="top-in">
-    <button class="brand" id="brand" aria-label="단원 목록으로"><img class="brand-wordmark" src="/assets/brand/onstudy-wordmark-balanced.webp" width="2172" height="724" alt="온스터디" decoding="async"></button>
+    <button class="brand" id="brand" aria-label="단원 목록으로"><img class="brand-wordmark" src="/assets/brand/onstudy-wordmark-v2.webp" width="2172" height="724" alt="OnStudy" decoding="async"></button>
     <nav class="nav" aria-label="주 메뉴">
       <div class="nav-sections moving-selection"><button id="nav-home">학습 홈</button>
       <button id="nav-stats">복습 분석</button>
@@ -659,7 +659,7 @@ main.layout-guide{max-width:var(--data)}.guide-layout{display:grid;grid-template
 <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
 
 <script src="/assets/vendor/avenra-liquid-glass/optics.min.js?v=1.2.0"></script>
-<script src="/assets/liquid-glass.js?v=20260927-2"></script>
+<script src="/assets/liquid-glass.js?v=20260927-3"></script>
 <script>
 'use strict';
 /* ================= 유틸 ================= */
@@ -1209,7 +1209,7 @@ async function viewHome(ctx){
       h('section',{class:'continue-card'},h('div',{class:'continue-copy'},h('span',{class:'eyebrow'},unfinished?'이어서 학습하기':'오늘의 배움'),
         h('h2',{},unfinished?unfinished.title:units[0].title),h('p',{class:'small muted'},unfinished?`${unfinished.total}문제 중 ${unfinished.answered}개를 풀었어요. 나의 속도로 이어가세요.`:'핵심 개념을 읽고, 퀴즈로 이해를 확인해 보세요.'),
         h('button',{class:'btn primary',onclick:()=>go(unfinished?'quiz/'+unfinished.id:'unit/'+units[0].id)},'학습 이어가기 →')),
-        h('img',{class:'study-visual',src:'/assets/brand/onstudy-symbol.webp',width:320,height:320,alt:'',loading:'lazy',decoding:'async'})),
+        h('img',{class:'study-visual',src:'/assets/illustrations/web/test-study-hero.webp',width:1536,height:1024,alt:'',loading:'lazy',decoding:'async'})),
       h('section',{class:'home-summary surface'},h('h2',{},'차곡차곡 쌓인 배움'),
         h('div',{class:'home-overview','aria-label':'학습 현황'},[[units.length,'저장한 단원'],[units.filter(u=>u.has_guide).length,'준비된 가이드'],[quizzes.filter(q=>q.answered<q.total).length,'최근 미완료 퀴즈']].map(([value,label])=>h('div',{class:'overview-item'},h('strong',{},value),h('span',{},label)))),
         h('div',{class:'summary-footer'},h('p',{class:'small muted'},'헷갈렸던 개념을 한 번 더 살펴보세요.'),h('button',{class:'link',onclick:()=>go('stats')},'복습하러 가기 →')))):null,

@@ -28,17 +28,19 @@
     if (!supported) { el.dataset.glassRenderer = 'css'; return; }
     const width = Math.round(el.clientWidth), height = Math.round(el.clientHeight);
     if (!width || !height) return;
-    const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, width / 2, height / 2);
+    const style = getComputedStyle(el);
+    const radius = Math.min(parseFloat(style.borderTopLeftRadius) || 0, width / 2, height / 2);
+    const opticalBlur = Math.max(.1, parseFloat(style.getPropertyValue('--glass-optical-blur')) || .7);
     const bezelWidth = Math.min(14, radius * .65);
     if (bezelWidth < 1) return;
-    const signature = `${width}:${height}:${radius}`;
+    const signature = `${width}:${height}:${radius}:${opticalBlur}`;
     let entry = surfaces.get(el);
     if (entry?.signature === signature) return;
     try {
       const maps = optics.buildMaps({width, height, radius, bezelWidth, glassThickness: 38, refractiveIndex: 1.5, profile: 'convexSquircle'});
       if (!entry) {
         const id = optics.nextFilterId('onstudy-glass');
-        const {svg, refs} = optics.createFilterSVG({filterId: id, width, height, blur: .45, scale: maps.maxDisplacement, saturation: 1.12, specularSlope: .48, filterMode: 'screen'});
+        const {svg, refs} = optics.createFilterSVG({filterId: id, width, height, blur: opticalBlur, scale: maps.maxDisplacement, saturation: 1.12, specularSlope: .48, filterMode: 'screen'});
         // Smooth the displacement field itself; keep backdrop details sharp.
         const fieldSoftness = document.createElementNS('http://www.w3.org/2000/svg', 'feGaussianBlur');
         fieldSoftness.setAttribute('in', 'displacement_map');
@@ -55,6 +57,7 @@
       for (const img of [entry.refs.dispImgEl, entry.refs.specImgEl]) {
         img.setAttribute('width', width); img.setAttribute('height', height);
       }
+      entry.refs.blurEl.setAttribute('stdDeviation', String(opticalBlur));
       optics.injectImages(entry.refs, maps.dispUrl, maps.specUrl);
       optics.setScale(entry.refs, maps.maxDisplacement);
       entry.signature = signature;

@@ -9,7 +9,8 @@
   --glass-selection:light-dark(rgb(255 255 255 / .14),rgb(255 255 255 / .09));
   --glass-text-halo:light-dark(#ffffffa0,#00000080);
   --glass-sheen:none;
-  --glass-blur:1.2px;
+  --glass-blur:1.6px;
+  --glass-optical-blur:.7;
 }
 body {
   background-image:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--brand) 9%,transparent),transparent 48%),radial-gradient(ellipse at 95% 65%,color-mix(in srgb,var(--jade) 6%,transparent),transparent 48%);
@@ -63,8 +64,8 @@ body {
   text-shadow:0 0 3px var(--glass-text-halo),0 1px 1px var(--glass-text-halo),.5px 0 var(--glass-text-halo),-.5px 0 var(--glass-text-halo);
 }
 .liquid-glass .btn.primary {text-shadow:none}
-.nav .account-toggle.liquid-glass {position:relative;min-height:44px;background:var(--glass-fill)!important;border:1px solid var(--glass-edge)}
-.account-menu {--glass-fill:light-dark(rgb(255 255 255 / .16),rgb(16 23 33 / .16));top:calc(100% + 8px);padding:7px;border-radius:22px;color:var(--text)}
+.nav .account-toggle.liquid-glass {--glass-blur:2.5px;--glass-optical-blur:1.2;position:relative;min-height:44px;background:var(--glass-fill)!important;border:1px solid var(--glass-edge)}
+.account-menu {--glass-fill:light-dark(rgb(255 255 255 / .16),rgb(16 23 33 / .16));--glass-blur:4px;--glass-optical-blur:2;top:calc(100% + 8px);padding:7px;border-radius:22px;color:var(--text)}
 .account-menu button,.account-menu a {border-radius:14px;min-height:44px;font-weight:550}
 .account-menu button:disabled {opacity:.65;cursor:default}
 .account-menu button:hover,.account-menu a:hover {background:color-mix(in srgb,var(--brand) 12%,transparent)}
@@ -83,7 +84,7 @@ body {
 .login-shell>.login {border-radius:30px;padding:2rem}
 .login input {background:color-mix(in srgb,var(--surface) 40%,transparent);border-radius:14px;min-height:50px}
 @media(max-width:760px) {
-  .mobile-tabs.moving-selection {width:min(320px,calc(100% - 40px));padding:7px;min-height:64px}
+  .mobile-tabs.moving-selection {--glass-blur:1.4px;--glass-optical-blur:.55;width:min(320px,calc(100% - 40px));padding:7px;min-height:64px}
   .mobile-tabs button {min-height:48px}
   .guide-nav.moving-selection {padding:5px;border-radius:22px}
   .login-shell>.login {padding:1.5rem;border-radius:26px}
