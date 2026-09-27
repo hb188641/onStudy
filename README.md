@@ -1,7 +1,7 @@
 # 온스터디
 
 교재 본문을 넣으면 공부 가이드와 퀴즈를 만들어 주는 Flask + SQLite 학습 앱입니다.
-단일 파일 프런트(`static/index.html`) + Flask API(`app.py`) + SQLite(`data.db`) 구성으로,
+React + TypeScript 프런트(`frontend/`) + Flask API(`app.py`) + SQLite(`data.db`) 구성으로,
 개인·가족 단위의 소규모 운영을 전제로 합니다.
 
 > AI가 만드는 인용문은 원문과 대조해 주지만, 정답·해설의 의미적 정확도를 보장하지 않습니다.
@@ -46,7 +46,7 @@
 
 ## 화면 흐름
 
-모든 화면은 하나의 `static/index.html`에서 해시 라우터로 동작합니다.
+모든 화면은 React 앱의 해시 라우터로 동작합니다.
 
 - `#/` 학습 홈: 이어서 풀 퀴즈, 저장 단원·준비 가이드·미완료 수 요약, 단원 검색 + 과목 필터, 단원 카드 목록, 최근 퀴즈, 실행 중 작업 표시
 - `#/edit/<id>` 단원 편집: 제목·과목·본문 입력, 글자 수 진행률, 책 사진 OCR, 저장·삭제. 초안은 탭별 임시 저장(`onstudy-draft:<사용자>:<단원>`)
@@ -229,8 +229,10 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 ## 프로젝트 구조
 
 ```text
-app.py                  Flask API + SQLite 스키마·마이그레이션 (약 1987줄)
-static/index.html       SPA 화면 (해시 라우터, 약 1894줄)
+app.py                  Flask API + SQLite 스키마·마이그레이션
+frontend/               React + TypeScript 소스, Vite 빌드·Vitest 테스트
+static/react/           배포용 React 빌드 결과
+static/index.html       교체 전 단일 파일 SPA 보관본
 static/manifest.webmanifest  PWA 매니페스트
 static/assets/brand/    워드마크·심볼·아이콘(favicon/192/512/maskable)
 static/assets/illustrations/  빈 화면·로그인·OCR·퀴즈 삽화(png + web/webp)
@@ -254,7 +256,13 @@ DESIGN_PLAN.md / DESIGN_REVIEW.md / FIX_REPORT.md  설계·검토·수정 기록
 ```sh
 venv/bin/pip install -r requirements-dev.txt
 venv/bin/python -m pytest -q
-# 기대: 28 passed
+# 기대: 29 passed
+
+cd frontend
+npm install
+npm run check
+npm run test
+npm run build
 ```
 
 - 테스트는 임시 DB와 가짜 AI 응답을 사용하므로 운영 데이터·유료 API에 접근하지 않습니다

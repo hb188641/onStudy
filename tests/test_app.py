@@ -4,6 +4,7 @@ import threading
 import time
 import json
 import io
+import re
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
@@ -152,6 +153,19 @@ def test_brand_assets_and_manifest_are_served():
     manifest = m.app.test_client().get('/manifest.webmanifest')
     assert asset.status_code == 200 and asset.mimetype == 'image/webp'
     assert manifest.status_code == 200 and manifest.mimetype == 'application/manifest+json'
+
+
+def test_react_frontend_and_hashed_assets_are_served():
+    c = m.app.test_client()
+    index = c.get('/')
+    assert index.status_code == 200
+    html = index.get_data(as_text=True)
+    assert '<div id="root"></div>' in html
+    match = re.search(r'src="(/react/assets/[^"]+\.js)"', html)
+    assert match
+    asset = c.get(match.group(1))
+    assert asset.status_code == 200
+    assert 'javascript' in asset.mimetype
 
 
 def test_login_not_global_and_persistent():

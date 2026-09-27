@@ -9,3 +9,5 @@ __pycache__/
 *.db*
 *.tgz
 .dev/
+frontend/node_modules/
+frontend/*.tsbuildinfo
