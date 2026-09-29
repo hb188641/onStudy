@@ -1,35 +1,37 @@
 {
-  "release": "2026-09-27-feedback-spacing",
+  "release": "2026-09-29-react-cutover",
   "source_baseline": "sourity:/srv/history-study",
   "sha256": {
-    "app.py": "2bf541e50b2db97f304de9012ff11baf61b2f79eb81abbd05264633dc85b1a4c",
-    "README.md": "a1250eb8268913214f8c0295f307c415cd8b5757403f0c89a2e614b7779912db",
+    "app.py": "8e7728d0f232a41a7c958e63494510ae5d711ebdbe48a1f182d118c402251575",
+    "README.md": "92cadf3ee3b89c934e052e6cd4aed2cbc49d1df8c310339a0ec6a0611a08ca66",
     "requirements.txt": "a497e10473fac7e73359cb6cff75f1b7af9d79b1e7ceb7b6281f4820a88c0b81",
     "requirements.lock": "b32c07887cd0b811ff4b3f7d97ea9db674228a98a8d7718d8e5db35a0685f874",
     "requirements-dev.txt": "1438527233ce7beb1cdf4a046b8b5d38f140bd77217ef4df17d5592989d3ec15",
     ".env.example": "974682ba6ec017c195445c3a4f9f310d5d38c1b24634c1a77befaa9097a0db10",
-    ".gitignore": "7a49dee01bf48d44d340888e3f41928c4efcf6b339552e9fd2c449a4982e7e06",
+    ".gitignore": "62cdc12859f97a222dce3db87cc9053012b4c4a1124ff8577b103512da4bdf3e",
     "deploy/Caddyfile.example": "4c127d611887de86f8a7db760aa081cc6a2e64aacbef8f5a4fb010f76b04f397",
     "deploy/backup.py": "2e16329dede8f60834d127e0c6ca208ab12f189ec48b1619ae24bee1cc91b240",
     "deploy/history-study-backup.service": "f35f08bdc91c0a878177e85f51e26f93ab31207f64f4932d69291f83c5ecc8ea",
     "deploy/history-study-backup.timer": "93e8a63a269ccdb5e7a998b13e13ea73c63c416321e4cc7d64bb3cfadaff7ff6",
     "deploy/history-study.service": "e9deb95bfa53f0f320047b49a36c4d5fceef5acbcea3a748504d7960a6bd37b0",
     "deploy/release.sh": "cc6d9fc770df6072234fbeb8ec60f7ff83073dda20bce969cf1bbaecec8fa3db",
-    "static/index.html": "c9d46893ae78b1844fd3da410d95218b9e58a39472d518782eda9e3631ccaefe",
-    "static/assets/liquid-glass.css": "99f67f10481fa2d597c258e2194c9da864542748e90565ff07fee3290778dad2",
-    "static/assets/liquid-glass.js": "c8cf1c01aa7db46445ded616d11cb45654e78f03113673a0c5f597774d221d8e",
+    "static/index.html": "3b05bf2f376ee28e115f02017d13066b21562da98e5abde5a97e847f575ae0c9",
+    "static/react/index.html": "97ea18872ed84cce23c164bfdeeb02e83a030b248d08aaebe62f0007046bfa0d",
+    "static/assets/liquid-glass.css": "0247f124ac2b37d0ad6b201e598fbcdff9626b3923584107975c8cd0bee0e402",
+    "static/assets/liquid-glass.js": "59f914e81f103d4d85414cbd345c86c1272e2917cc9bead77827623380a156d1",
     "static/assets/vendor/avenra-liquid-glass/optics.min.js": "c2300bb99b5bb5d81fd0a20a31fe0d71455ac19be79eb43fe8f19dac9ccb508d",
-    "tests/test_app.py": "a965cff93f9febf481621bdc08af50a82d983eafd35156df1aad2f9085d6c35a",
+    "tests/test_app.py": "dcd370d2eb31300163c7df9a689b0dfdb42d86367447bb01dcb26f54493196cb",
     "FIX_REPORT.md": "813a0e27c0845913c9cd18182d818ab80bf95a8ec3201b839fb6f6194da54b58",
     "DESIGN_PLAN.md": "b9d33d78ea180e6dbb9d97bd76ff5f899431a84bc5a39cb41d6936023fe0aee5",
-    "DESIGN_REVIEW.md": "a26319bdc4cc1c04b62fda9d688ea28bb2cd74b4020b002ca5bb7ca4a9591d73"
+    "DESIGN_REVIEW.md": "d9a728ad913055fbdc7a7b4b37940994d55798194141f3b5fdf9c469acbc1715",
+    "FRONTEND_QA.md": "db5e2c5df5841ff26c3a656414fef1902e9f17019777dc4ce25226c91d33f2f5"
   },
   "deployment": {
     "url": "https://study.sourity.com",
-    "scope": "frontend only; static/index.html feedback-report spacing fix; atomic replacement without service restart",
-    "backup": "/home/ubuntu/history-study-backups/feedback-spacing-20260926T195456Z",
+    "scope": "React cutover; / serves static/react/index.html with /react/ assets; legacy static/index.html kept on disk as unserved archive; legacy question types order/cause_effect normalized for React; no schema change",
+    "backup": "/home/ubuntu/history-study-backups/release-20260929T144838Z",
     "health": "ok",
-    "validation": "pytest 28 passed; node --check passed for inline script; staging hash matches local; HTTPS index SHA-256 matches local; /api/health ok locally and via HTTPS; service active, no restart; .env/.secret_key/data.db untouched with 600 perms.",
-    "deployed_at": "2026-09-26T19:50:20Z"
+    "validation": "pytest 31 passed; frontend vitest 6 passed; vite build ok; staging hash matches local; HTTPS / serves data-ui=react; /react/assets 200; /api/health ok locally and via HTTPS; service active; backup timer enabled; .env/.secret_key/data.db untouched with 600 perms, data.db 356352 bytes.",
+    "deployed_at": "2026-09-29T14:49:30Z"
   }
 }

@@ -519,7 +519,12 @@ def me():
 
 @app.get("/")
 def index():
-    return send_from_directory(BASE / "static", "index.html")
+    return send_from_directory(BASE / "static" / "react", "index.html")
+
+
+@app.get("/react/<path:asset_path>")
+def react_asset(asset_path):
+    return send_from_directory(BASE / "static" / "react", asset_path, max_age=31536000)
 
 
 @app.get("/assets/<path:asset_path>")
@@ -1550,7 +1555,7 @@ def q_public(row, attempt=None):
         "id": row["id"],
         "position": row["position"],
         "unit_id": row["unit_id"],
-        "type": row["type"],
+        "type": LEGACY_TYPE_MAP.get(row["type"], row["type"]),
         "question": row["question"],
         "choices": json.loads(row["choices_json"]),
         "prompts": json.loads(row["prompts_json"]),

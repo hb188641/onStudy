@@ -1,7 +1,7 @@
 # 온스터디
 
 교재 본문을 넣으면 공부 가이드와 퀴즈를 만들어 주는 Flask + SQLite 학습 앱입니다.
-단일 파일 프런트(`static/index.html`) + Flask API(`app.py`) + SQLite(`data.db`) 구성으로,
+React + TypeScript 프런트(`frontend/`) + Flask API(`app.py`) + SQLite(`data.db`) 구성으로,
 개인·가족 단위의 소규모 운영을 전제로 합니다.
 
 > AI가 만드는 인용문은 원문과 대조해 주지만, 정답·해설의 의미적 정확도를 보장하지 않습니다.
@@ -46,7 +46,8 @@
 
 ## 화면 흐름
 
-모든 화면은 하나의 `static/index.html`에서 해시 라우터로 동작합니다.
+모든 화면은 React 앱의 해시 라우터로 동작합니다.
+단원/복습/관리 탭은 각자의 마지막 경로와 입력·풀이 상태를 독립 유지합니다(새로고침 후 복원 아님).
 
 - `#/` 학습 홈: 이어서 풀 퀴즈, 저장 단원·준비 가이드·미완료 수 요약, 단원 검색 + 과목 필터, 단원 카드 목록, 최근 퀴즈, 실행 중 작업 표시
 - `#/edit/<id>` 단원 편집: 제목·과목·본문 입력, 글자 수 진행률, 책 사진 OCR, 저장·삭제. 초안은 탭별 임시 저장(`onstudy-draft:<사용자>:<단원>`)
@@ -54,6 +55,7 @@
 - `#/setup` 퀴즈 설정: 단원 선택, 모드(일반/약점/오답), 유형별 개수(0~15), 프리셋 `5문제 {2,1,0,1,1}` / `10문제 {4,2,1,1,2}` / `15문제 {6,3,2,2,2}`
 - `#/quiz/<id>` 풀이: 진행률, 객관식·O/X·순서·짝연결·단답 입력, 채점 후 내 답·정답·해설·근거 표시, KaTeX 수식 렌더링
 - `#/stats` 복습 분석: 점수 링, 주제별 미터, 틀린 문제 목록, 오답 재풀기·약점 집중 버튼
+- `#/admin` 관리: 사용자별 단원·퀴즈 수, AI 호출·토큰 집계
 - 계정 메뉴: 화면 모드, 투명 효과, 비밀번호 변경, 내 기록 내려받기, 로그아웃
 
 ## 빠른 시작
@@ -222,15 +224,17 @@ APP_USERS=me:10자이상비밀번호,spouse:10자이상비밀번호
 | `GET` | `/api/admin/users` | 관리자 전용. 환경·DB 계정별 AI·단원·퀴즈 집계 |
 | `GET` | `/api/admin/usage` | 관리자 전용. `?days=1..90(기본 14)` 일·종류·사용자별 집계 |
 | `GET` | `/api/export` | 내 기록 JSON 다운로드(`onstudy-YYYY-MM-DD.json`) |
-| `GET` | `/`, `/assets/<path>`, `/manifest.webmanifest` | 화면·정적 에셋(에셋 86400초 캐시)·PWA 매니페스트 |
+| `GET` | `/`, `/react/<path>`, `/assets/<path>`, `/manifest.webmanifest` | 화면(배포용 React 빌드)·정적 에셋(에셋 86400초 캐시)·PWA 매니페스트 |
 
 공통 보안: `/api`는 `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`(`app.py:166-173`). GET 제외 요청은 `Origin` 검사.
 
 ## 프로젝트 구조
 
 ```text
-app.py                  Flask API + SQLite 스키마·마이그레이션 (약 1987줄)
-static/index.html       SPA 화면 (해시 라우터, 약 1894줄)
+app.py                  Flask API + SQLite 스키마·마이그레이션. `/`는 static/react 제공
+frontend/               React + TypeScript 소스, Vite 빌드·Vitest 테스트
+static/react/           배포용 React 빌드 결과(`npm run build`로 재생성)
+static/index.html       구 단일 파일 SPA 보관본. 서빙하지 않음(롤백용 보관)
 static/manifest.webmanifest  PWA 매니페스트
 static/assets/brand/    워드마크·심볼·아이콘(favicon/192/512/maskable)
 static/assets/illustrations/  빈 화면·로그인·OCR·퀴즈 삽화(png + web/webp)
@@ -242,11 +246,12 @@ deploy/history-study-backup.{service,timer}  일일 백업
 deploy/backup.py        SQLite backup API 스냅샷 + 검증
 deploy/release.sh       스테이징→운영 반영·롤백 스크립트
 deploy/Caddyfile.example  Caddy 참고 예시(현 운영은 Nginx)
-tests/test_app.py       회귀 테스트 28건
+tests/test_app.py       회귀 테스트 31건
 tests/glass-browser.cjs Playwright 스모크(Chrome/WebKit)
+tests/react-browser.cjs React 회귀(모의 API·Chrome/WebKit)
 .env.example            환경 변수 템플릿
 RELEASE.json            배포 기준 해시·백업·검증 기록
-DESIGN_PLAN.md / DESIGN_REVIEW.md / FIX_REPORT.md  설계·검토·수정 기록
+DESIGN_PLAN.md / DESIGN_REVIEW.md / FIX_REPORT.md / FRONTEND_QA.md  설계·검토·수정·화면점검 기록
 ```
 
 ## 개발과 테스트
@@ -254,7 +259,15 @@ DESIGN_PLAN.md / DESIGN_REVIEW.md / FIX_REPORT.md  설계·검토·수정 기록
 ```sh
 venv/bin/pip install -r requirements-dev.txt
 venv/bin/python -m pytest -q
-# 기대: 28 passed
+# 기대: 31 passed
+
+cd frontend
+npm install
+npm run check
+npm run test
+# 기대: 6 passed
+npm run build
+# static/react/ 재생성. 프런트 변경은 빌드 후 스테이징에 함께 반영
 ```
 
 - 테스트는 임시 DB와 가짜 AI 응답을 사용하므로 운영 데이터·유료 API에 접근하지 않습니다
@@ -270,6 +283,9 @@ node --check static/assets/vendor/avenra-liquid-glass/optics.min.js
 
 ```sh
 TEST_USER=... TEST_PASSWORD=... BASE_URL=http://127.0.0.1:5086 node tests/glass-browser.cjs
+# React 회귀(모의 API, 실제 계정·유료 호출 없음). static/ 을 http.server로 서빙 후 실행
+python3 -m http.server 5188 --directory static
+BASE_URL=http://127.0.0.1:5188 node tests/react-browser.cjs
 ```
 
 격리 실행 예시:
@@ -294,10 +310,10 @@ rsync -av --exclude .env --exclude .secret_key --exclude 'data.db*' --exclude ve
 venv/bin/pip install -r requirements-dev.txt
 venv/bin/python -m pytest -q
 
-# 3) 스테이징에 먼저 반영 (DB·비밀 제외)
+# 3) 스테이징에 먼저 반영 (DB·비밀 제외). 프런트 변경은 먼저 frontend에서 npm run build
 rsync -av --exclude '__pycache__' --exclude '.pytest_cache' \
   app.py static deploy tests README.md requirements.txt requirements.lock requirements-dev.txt \
-  .env.example .gitignore FIX_REPORT.md DESIGN_PLAN.md DESIGN_REVIEW.md \
+  .env.example .gitignore FIX_REPORT.md DESIGN_PLAN.md DESIGN_REVIEW.md FRONTEND_QA.md RELEASE.json \
   sourity:/home/ubuntu/history-study-staging/
 ```
 

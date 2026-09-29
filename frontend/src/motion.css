@@ -1,0 +1,41 @@
+/* The glass backdrop never fades/transforms: doing so changes its backdrop root. */
+.account-menu[open] > .glass-menu { animation: none; }
+.glass-menu .react-liquid-material, .glass-menu .react-liquid-material > .glass { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-menu[open] > .glass-menu > :is(button, a) {
+    animation: menu-item-enter 160ms var(--motion-ease) both;
+  }
+  .account-menu[open] > .glass-menu > :is(button, a):nth-child(n+3) { animation-delay: 20ms; }
+  .account-menu[open] > .glass-menu > :is(button, a):nth-child(n+5) { animation-delay: 40ms; }
+  .subject-filters button, .chips button { transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+}
+@keyframes menu-item-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* React captures both screens. Their geometry and content transition together;
+   navigation chrome stays in place rather than re-entering with each page. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(auth-screen), ::view-transition-group(page-content), ::view-transition-group(quiz-question), ::view-transition-group(*.card-flow) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+::view-transition-old(auth-screen), ::view-transition-old(page-content), ::view-transition-old(quiz-question) { animation: screen-out 220ms ease both; }
+::view-transition-new(auth-screen), ::view-transition-new(page-content), ::view-transition-new(quiz-question) { animation: screen-in 300ms cubic-bezier(.22, 1, .36, 1) both; }
+::view-transition-old(*.card-flow) { animation: card-out 150ms ease both; }
+::view-transition-new(*.card-flow) { animation: card-in 220ms ease both; }
+@keyframes screen-out { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes screen-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes card-out { to { opacity: 0; } }
+@keyframes card-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* Back navigation retraces the forward transition. */
+::view-transition-old(*.page-back) { animation-name: screen-back-out; }
+::view-transition-new(*.page-back) { animation-name: screen-back-in; }
+@keyframes screen-back-out { to { opacity: 0; transform: translateX(18px); } }
+@keyframes screen-back-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+/* Hidden workspaces retain React state without contributing layout or focus. */
+.workspace[hidden] { display: none !important; }
+.workspace-page { min-width: 0; }

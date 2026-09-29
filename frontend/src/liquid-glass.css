@@ -1,0 +1,123 @@
+/* Clear convex glass, shared by floating controls and supporting surfaces.
+   The React library refracts the backdrop only; foreground text stays crisp. */
+:root {
+  --glass-fill: light-dark(rgb(255 255 255 / 12%), rgb(22 30 42 / 22%));
+  --glass-selection: light-dark(rgb(255 255 255 / 22%), rgb(255 255 255 / 10%));
+  --glass-edge: light-dark(rgb(255 255 255 / 82%), rgb(255 255 255 / 26%));
+  --glass-shadow: 0 8px 28px -10px rgb(22 44 68 / 20%), 0 2px 5px rgb(22 44 68 / 5%);
+  --glass-blur: 1.6px;
+  --glass-optical-blur: .7;
+  --panel-fill: color-mix(in srgb, var(--surface) 68%, transparent);
+}
+body {
+  background-image: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--brand) 7%, transparent), transparent 48%), radial-gradient(ellipse at 95% 65%, color-mix(in srgb, var(--positive) 5%, transparent), transparent 48%);
+  background-attachment: fixed;
+}
+/* Fade the header into the page while keeping controls legible on scroll.
+   This backdrop is independent of the Liquid Glass preference. */
+.topbar {
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 42%, transparent) 78%,
+    transparent 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.account-menu { top: auto; padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.account-toggle { position: relative; border-radius: 999px; }
+:is(.nav-sections, .mobile-nav.mobile-tabs, .account-toggle, .account-menu > div, .guide-toc, .login-shell > .login, .toolbar, .sticky-actions.liquid-glass, .selection-bar.liquid-glass) {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px .5px var(--glass-light), inset 0 -1px .5px var(--glass-rim), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-refraction, blur(var(--glass-blur)) saturate(112%));
+  backdrop-filter: var(--glass-refraction, blur(var(--glass-blur)) saturate(112%));
+}
+.toolbar { position: relative; border-radius: 24px; }
+.guide-toc { border-radius: 22px; padding: 6px; }
+.account-menu > div { --glass-fill: light-dark(rgb(255 255 255 / 38%), rgb(22 30 42 / 48%)); --glass-optical-blur: 2; --glass-blur: 4px; }
+.account-menu[open] summary { background: var(--glass-selection); }
+.moving-selection.selection-ready::before {
+  background: var(--glass-selection);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 1px var(--glass-light), inset 0 -1px 1px var(--glass-rim), 0 4px 14px rgb(22 44 68 / 5%);
+}
+/* Content panels echo the same rim and tint without nested optical filters. */
+:is(.unit-card, .summary-card, .activity-card, .editor-card, .question-card, .guide-reading, .guide-cta, .study-glass, .result-hero, .metric-grid > div, .admin-grid > section, .empty-state) {
+  background: var(--panel-fill);
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 65%, var(--border));
+  box-shadow: inset 0 1px .5px var(--glass-light), inset 0 -1px .5px color-mix(in srgb, var(--glass-rim) 45%, transparent), var(--shadow);
+}
+:root:not(.reduce-transparency) .study-glass { background: var(--panel-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.unit-card.selected { border-color: var(--brand); box-shadow: inset 0 1px .5px var(--glass-light), 0 0 0 1px var(--brand); }
+.button:not(.primary):not(.danger), .preset-grid button {
+  background: color-mix(in srgb, var(--surface) 35%, transparent);
+  box-shadow: inset 0 1px .5px var(--glass-light);
+}
+.quiz-setup-view .preset-grid button[aria-pressed="true"] { background: var(--brand-soft); }
+.liquid-glass .button.primary { text-shadow: none; }
+@media (max-width: 760px) {
+  .mobile-nav.mobile-tabs { --glass-optical-blur: .55; --glass-blur: 1.4px; }
+}
+:root.reduce-transparency, :root[data-glass="off"] { --panel-fill: var(--surface); --glass-fill: var(--surface); --glass-edge: var(--border); --glass-light: transparent; --glass-selection: var(--surface-soft); }
+:root.reduce-transparency .liquid-glass, :root[data-glass="off"] .liquid-glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root { --panel-fill: var(--surface); --glass-fill: var(--surface); --glass-edge: var(--border); --glass-light: transparent; }
+  .liquid-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-fill: var(--surface); --panel-fill: var(--surface); }
+}
+
+/* liquid-glass-react owns the backdrop. Keep semantics and layout on the host. */
+.glass-host, .nav-sections, .mobile-nav.mobile-tabs, .account-toggle, .glass-menu, .guide-toc, .sticky-actions, .selection-bar { isolation: isolate; }
+.glass-host { position: relative; }
+.guide-cta.glass-host { position: sticky; }
+:is(.glass-host, .nav-sections, .mobile-nav.mobile-tabs, .account-toggle, .glass-menu, .guide-toc, .sticky-actions.liquid-glass, .selection-bar.liquid-glass),
+:root:not(.reduce-transparency) .study-glass.glass-host {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.glass-material {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glass-material > .react-liquid-material { pointer-events: none; }
+.glass-material > div:not(.react-liquid-material) { display: none; }
+.react-liquid-material > .glass {
+  width: 100%; height: 100%;
+  box-shadow: inset 0 1px .5px var(--glass-light), inset 0 -1px .5px var(--glass-rim) !important;
+  background: var(--glass-fill);
+}
+/* Upstream adds a 4px minimum even with blurAmount=0. Keep refraction,
+   but set the actual backdrop blur explicitly for this clear material. */
+.react-liquid-material .glass__warp {
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(1.5px) saturate(115%) !important;
+  backdrop-filter: blur(1.5px) saturate(115%) !important;
+}
+.react-liquid-material > .glass > div { font: inherit !important; text-shadow: none !important; }
+.glass-material-solid { background: var(--surface); }
+.liquid-glass:has(> .glass-material)::after { display: none; }
+.account-menu[open] summary { background: transparent; }
+.account-menu > .glass-menu { display: grid; }
+.glass-menu > button, .glass-menu > a { position: relative; }
+/* The content panel tint is lighter than frosting and never covers the optical rim. */
+.glass-host { --glass-fill: light-dark(rgb(255 255 255 / 20%), rgb(22 30 42 / 28%)); }
+.login-card.glass-host { --glass-fill: light-dark(rgb(255 255 255 / 14%), rgb(22 30 42 / 24%)); }
+.glass-menu { --glass-fill: light-dark(rgb(255 255 255 / 38%), rgb(22 30 42 / 48%)); }
+@media (max-width: 1100px) { .guide-cta.glass-host { position: static; } }
+@media (max-width: 760px) { .guide-cta.glass-host { position: relative; } }
+@media (prefers-reduced-motion: reduce) {
+  .glass-material *, .glass-material { animation: none !important; transition: none !important; }
+}
+/* Upstream gradient overlays assume its demo's blend/mask environment.
+   Use our shared edge highlights; retain the library's actual SVG refraction. */
+.glass-material > span { display: none; }
+/* Large stationary panels have gentler optics than floating controls. */
+.glass-material-subtle .glass__warp { opacity: .18; }

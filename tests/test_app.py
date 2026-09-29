@@ -4,6 +4,7 @@ import threading
 import time
 import json
 import io
+import re
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
@@ -154,6 +155,19 @@ def test_brand_assets_and_manifest_are_served():
     assert manifest.status_code == 200 and manifest.mimetype == 'application/manifest+json'
 
 
+def test_react_frontend_and_hashed_assets_are_served():
+    c = m.app.test_client()
+    index = c.get('/')
+    assert index.status_code == 200
+    html = index.get_data(as_text=True)
+    assert '<div id="root"></div>' in html
+    match = re.search(r'src="(/react/assets/[^"]+\.js)"', html)
+    assert match
+    asset = c.get(match.group(1))
+    assert asset.status_code == 200
+    assert 'javascript' in asset.mimetype
+
+
 def test_login_not_global_and_persistent():
     a=m.app.test_client()
     for _ in range(5):
@@ -284,6 +298,15 @@ def test_generated_quiz_revision_and_shortfall():
     q=c.get('/api/quiz/'+str(out['result']['quiz_id'])).json['quiz']['questions'][0]
     assert 'answer' not in q
     assert c.post('/api/answer',json={'question_id':q['id'],'answer':0}).json['result']['is_correct']
+
+
+@pytest.mark.parametrize(('legacy_type', 'react_type'), [('order', 'sequence'), ('cause_effect', 'matching')])
+def test_legacy_question_types_are_normalized_for_react(legacy_type, react_type):
+    c=client();_,qid,question=quiz()
+    with m.app.app_context():
+        db=m.get_db();db.execute('UPDATE questions SET type=? WHERE id=?',(legacy_type,question));db.commit()
+    question_data=c.get(f'/api/quiz/{qid}').json['quiz']['questions'][0]
+    assert question_data['type']==react_type
 
 
 def test_exclusion_removes_stats_and_retry():
