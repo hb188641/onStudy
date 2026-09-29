@@ -1,9 +1,10 @@
+import { GlassMaterial } from '../components/GlassMaterial'
 import { FormEvent, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../app/AuthContext'
 
 export function LoginPage() {
-  const { me, login } = useAuth()
+  const { me, login, error: connectionError, refresh } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -38,13 +39,14 @@ export function LoginPage() {
           <li><span>03</span> 퀴즈를 풀고 부족한 부분 복습하기</li>
         </ol>
       </section>
-      <form className="login-card" onSubmit={submit}>
+      <form className="login-card login glass-host" onSubmit={submit}><GlassMaterial radius={30} />
         <h2>로그인</h2>
+        {connectionError && <div role="alert"><p>{connectionError}</p><button type="button" className="button" onClick={() => { void refresh().catch(() => {}) }}>연결 다시 확인</button></div>}
         <p className="muted">계속하려면 계정 정보를 입력하세요.</p>
         <label htmlFor="username">아이디</label>
-        <input id="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} autoFocus />
+        <input required id="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} autoFocus />
         <label htmlFor="password">비밀번호</label>
-        <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
+        <input required id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
         <button className="button primary full" disabled={submitting}>{submitting ? '확인하는 중…' : '들어가기'}</button>
         <p className="field-error" role="alert">{error}</p>
         {me?.signup_open ? <p className="muted small">처음이신가요? <Link to="/signup">회원가입</Link></p> : <p className="muted small">현재 신규 가입을 받지 않습니다.</p>}

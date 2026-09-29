@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
+const flaskTarget = 'http://127.0.0.1:5000'
+
 export default defineConfig({
   plugins: [react()],
   base: '/react/',
@@ -12,9 +14,15 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://127.0.0.1:5000',
-      '/assets': 'http://127.0.0.1:5000',
-      '/manifest.webmanifest': 'http://127.0.0.1:5000',
+      '/api': {
+        target: flaskTarget,
+        changeOrigin: true,
+        // Flask keeps strict same-origin checks in every environment.
+        // Only Vite's local proxy translates the browser's dev origin.
+        headers: { Origin: flaskTarget },
+      },
+      '/assets': flaskTarget,
+      '/manifest.webmanifest': flaskTarget,
     },
   },
   test: {

@@ -300,6 +300,15 @@ def test_generated_quiz_revision_and_shortfall():
     assert c.post('/api/answer',json={'question_id':q['id'],'answer':0}).json['result']['is_correct']
 
 
+@pytest.mark.parametrize(('legacy_type', 'react_type'), [('order', 'sequence'), ('cause_effect', 'matching')])
+def test_legacy_question_types_are_normalized_for_react(legacy_type, react_type):
+    c=client();_,qid,question=quiz()
+    with m.app.app_context():
+        db=m.get_db();db.execute('UPDATE questions SET type=? WHERE id=?',(legacy_type,question));db.commit()
+    question_data=c.get(f'/api/quiz/{qid}').json['quiz']['questions'][0]
+    assert question_data['type']==react_type
+
+
 def test_exclusion_removes_stats_and_retry():
     c=client();uid,_,question=quiz(kind='mcq',answer=0)
     assert c.post('/api/answer',json={'question_id':question,'answer':1}).status_code==200

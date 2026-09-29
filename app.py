@@ -1555,7 +1555,7 @@ def q_public(row, attempt=None):
         "id": row["id"],
         "position": row["position"],
         "unit_id": row["unit_id"],
-        "type": row["type"],
+        "type": LEGACY_TYPE_MAP.get(row["type"], row["type"]),
         "question": row["question"],
         "choices": json.loads(row["choices_json"]),
         "prompts": json.loads(row["prompts_json"]),

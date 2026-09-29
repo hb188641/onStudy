@@ -42,7 +42,12 @@ function loadJobs(user: string): Record<string, PendingJob> {
 }
 
 function saveJobs(user: string, jobs: Record<string, PendingJob>) {
-  sessionStorage.setItem(jobStorageKey(user), JSON.stringify(jobs))
+  try {
+    sessionStorage.setItem(jobStorageKey(user), JSON.stringify(jobs))
+  } catch {
+    // Storage can be unavailable in private/locked-down browser contexts.
+    // The request can still continue with an in-memory idempotency key.
+  }
 }
 
 async function readJson<T>(path: string, init: RequestInit): Promise<{ data: T; status: number }> {
@@ -60,6 +65,7 @@ async function readJson<T>(path: string, init: RequestInit): Promise<{ data: T; 
     if (response.status === 401 && typeof window !== 'undefined') window.dispatchEvent(new Event('onstudy:unauthorized'))
     throw new ApiError(message || `요청에 실패했습니다 (${response.status})`, response.status)
   }
+  if (data === null) throw new ApiError('서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.', 502)
   return { data: data as T, status: response.status }
 }
 
@@ -93,6 +99,7 @@ export async function api<T>(path: string, options: RequestOptions = {}, user = 
     saveJobs(user, current)
   }
 
+  const deadline = Date.now() + 10 * 60 * 1000
   try {
     if (!pending.id) {
       const response = await readJson<T | { job_id: string }>(path, init)
@@ -106,7 +113,9 @@ export async function api<T>(path: string, options: RequestOptions = {}, user = 
     }
 
     for (;;) {
-      const job = (await readJson<JobResponse<T>>(`/api/jobs/${pending.id}`, {})).data
+      options.signal?.throwIfAborted()
+      if (Date.now() > deadline) throw new ApiError('작업이 오래 걸리고 있습니다. 홈의 진행 중인 작업에서 다시 확인해 주세요.', 0)
+      const job = (await readJson<JobResponse<T>>(`/api/jobs/${pending.id}`, { signal: options.signal })).data
       if (job.status === 'done') {
         forget()
         if ((job.http_status || 500) >= 400) {

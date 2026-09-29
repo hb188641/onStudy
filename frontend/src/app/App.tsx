@@ -1,42 +1,26 @@
-import { lazy, Suspense } from 'react'
+import { Suspense, ViewTransition } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import { AppShell } from '../components/AppShell'
-import { LoadingView } from '../components/AsyncView'
-import { HomePage } from '../pages/HomePage'
+import { ErrorView, LoadingView } from '../components/AsyncView'
 import { LoginPage } from '../pages/LoginPage'
 import { SignupPage } from '../pages/SignupPage'
-import { ScrollToTop } from '../components/ScrollToTop'
-
-const UnitEditPage = lazy(() => import('../pages/UnitEditPage').then((module) => ({ default: module.UnitEditPage })))
-const GuidePage = lazy(() => import('../pages/GuidePage').then((module) => ({ default: module.GuidePage })))
-const QuizSetupPage = lazy(() => import('../pages/QuizSetupPage').then((module) => ({ default: module.QuizSetupPage })))
-const QuizPage = lazy(() => import('../pages/QuizPage').then((module) => ({ default: module.QuizPage })))
-const StatsPage = lazy(() => import('../pages/StatsPage').then((module) => ({ default: module.StatsPage })))
-const AdminPage = lazy(() => import('../pages/AdminPage').then((module) => ({ default: module.AdminPage })))
+import { Workspaces } from './Workspaces'
 
 function ProtectedApp() {
-  const { me, loading } = useAuth()
+  const { me, loading, error, refresh } = useAuth()
   if (loading) return <main className="standalone-loading"><LoadingView label="계정 정보를 확인하는 중…" /></main>
+  if (error) return <main className="standalone-loading"><ErrorView message={error} retry={() => { void refresh().catch(() => {}) }} /></main>
   if (!me?.authenticated) return <Navigate to="/login" replace />
-  return <AppShell />
+  return <Workspaces><AppShell /></Workspaces>
 }
 
 export function App() {
   return (
-    <><ScrollToTop /><Suspense fallback={<LoadingView label="화면을 준비하는 중…" />}><Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route element={<ProtectedApp />}>
-        <Route index element={<HomePage />} />
-        <Route path="edit/:id" element={<UnitEditPage />} />
-        <Route path="unit/:id" element={<GuidePage />} />
-        <Route path="setup" element={<QuizSetupPage />} />
-        <Route path="quiz/:id" element={<QuizPage />} />
-        <Route path="stats" element={<StatsPage />} />
-        <Route path="admin" element={<AdminPage />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
+    <><Suspense fallback={<LoadingView label="화면을 준비하는 중…" />}><Routes>
+      <Route path="/login" element={<ViewTransition name="auth-screen" share="page-flow"><LoginPage /></ViewTransition>} />
+      <Route path="/signup" element={<ViewTransition name="auth-screen" share="page-flow"><SignupPage /></ViewTransition>} />
+      <Route path="*" element={<ProtectedApp />} />
     </Routes></Suspense></>
   )
 }
