@@ -298,6 +298,8 @@ DB_PATH=/tmp/onstudy-test.db venv/bin/python app.py
 
 ## 직접 운영하기
 
+> 2026-10-24부터 운영 서비스는 Cloudflare Workers + D1에서 실행됩니다. 배포·운영은 [worker/README.md](worker/README.md)를 보세요. 아래는 이전 서버(Flask) 운영 절차입니다.
+
 기준: 서버 `/srv/history-study`, HTTPS는 Nginx, 앱은 Gunicorn 1 worker / 8 threads로 `127.0.0.1:5000`에만 바인딩합니다.
 `deploy/history-study.service`가 실제 운영 템플릿이며, Caddy 예시는 참고용입니다.
 

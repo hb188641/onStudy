@@ -1,0 +1,6 @@
+.assetsignore
+_headers
+/index.html
+/apple-preview
+/assets/glass-preview
+/assets/glass-preview.html
