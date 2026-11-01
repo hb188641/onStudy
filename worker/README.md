@@ -1,6 +1,6 @@
 # OnStudy on Cloudflare Workers
 
-The production service at `study.sourity.com` runs on this Worker (as of 2026-10-24). It is a TypeScript port of `app.py` that keeps the API paths and responses unchanged, so the React frontend (`../static/react`) is served as-is.
+The production service at `study.yun11.dev` runs on this Worker (as of 2026-10-24). It is a TypeScript port of `app.py` that keeps the API paths and responses unchanged, so the React frontend (`../static/react`) is served as-is.
 
 | Flask version | Worker version |
 |---|---|
@@ -19,7 +19,7 @@ cd worker
 npm install
 npm test            # wrangler dev + local D1 + fake OpenAI server; integration tests
 npm run typecheck
-npx wrangler deploy # production deploy (study.sourity.com/* route)
+npx wrangler deploy # production deploy (study.yun11.dev custom domain)
 ```
 
 For frontend changes, run `npm run build` in `frontend/`, then `npx wrangler deploy`.
